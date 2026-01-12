@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Почему я цепляюсь и терплю</title>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background: #fafafa;
+      color: #111;
+      margin: 0;
+    }
+    .wrap {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 6px 24px rgba(0,0,0,.06);
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+    p {
+      line-height: 1.45;
+    }
+    .q {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #eee;
+    }
+    .q:first-child {
+      border-top: none;
+      padding-top: 0;
+    }
+    .q-title {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      padding: 10px 12px;
+      border: 1px solid #eee;
+      border-radius: 12px;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    label:hover {
+      border-color: #ddd;
+    }
+    input[type="radio"] {
+      margin-right: 8px;
+    }
+    button {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      border: none;
+      background: #111;
+      color: #fff;
+      font-size: 15px;
+      cursor: pointer;
+    }
+    .result {
+      margin-top: 28px;
+      padding: 20px;
+      border-radius: 18px;
+      background: #fcfcfc;
+      border: 1px solid #eee;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #f0f0f0;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .links button {
+      margin-right: 10px;
+      margin-top: 12px;
+      background: #333;
+    }
+    .ghost {
+      background: #eaeaea;
+      color: #111;
+    }
+  </style>
+</head>
+
+<body>
+<div class="wrap">
+  <div class="card">
+    <h1>Почему я цепляюсь и терплю</h1>
+    <p>
+      Это не диагноз и не оценка.  
+      Тест помогает понять состояние, из которого ты терпишь,
+      цепляешься и живёшь с ощущением «мне нельзя».
+    </p>
+
+    <form id="quiz"></form>
+
+    <button onclick="calculate()">Показать результат</button>
+
+    <div id="result" class="result" style="display:none;"></div>
+  </div>
+</div>
+
+<script>
+const questions = [
+  "Я замечаю, что даже в спокойные периоды внутри остаётся фоновое напряжение.",
+  "Мне трудно по-настоящему расслабиться, даже когда есть возможность.",
+  "В теле часто есть сжатие (живот, грудь, челюсть, плечи), без явной причины.",
+  "Отдых не всегда приносит ощущение восстановления.",
+  "Когда мне плохо, я чаще терплю, чем позволяю себе что-то менять.",
+  "Есть ощущение, что хотеть большего — как будто «слишком».",
+  "Мне сложно остановиться, даже когда я устала.",
+  "Я чувствую вину, когда выбираю себя.",
+  "Я держусь за отношения, даже если понимаю, что мне больно.",
+  "Мне трудно отпускать, даже когда всё ясно.",
+  "Неопределённость в отношениях вызывает сильную тревогу.",
+  "Я живу в ожидании, вместо ощущения опоры на себя.",
+  "В сложных ситуациях кажется, что выхода нет.",
+  "Даже когда есть варианты, внутри ощущение «я не могу».",
+  "Решения про уход ощущаются слишком тяжёлыми.",
+  "Кажется, что если я уйду, будет только хуже.",
+  "Иногда есть ощущение, что со мной «что-то не так».",
+  "Я живу так, будто должна заслужить право на спокойствие."
+];
+
+const answers = [
+  { text: "Никогда", value: 0 },
+  { text: "Иногда", value: 1 },
+  { text: "Часто", value: 2 },
+  { text: "Почти всегда", value: 3 }
+];
+
+const form = document.getElementById("quiz");
+
+questions.forEach((q, i) => {
+  const block = document.createElement("div");
+  block.className = "q";
+
+  const title = document.createElement("div");
+  title.className = "q-title";
+  title.textContent = (i+1) + ". " + q;
+  block.appendChild(title);
+
+  answers.forEach(a => {
+    const label = document.createElement("label");
+    label.innerHTML = `<input type="radio" name="q${i}" value="${a.value}"> ${a.text}`;
+    block.appendChild(label);
+  });
+
+  form.appendChild(block);
+});
+
+function calculate() {
+  let score = 0;
+  let answered = 0;
+
+  questions.forEach((_, i) => {
+    const sel = document.querySelector(`input[name="q${i}"]:checked`);
+    if (sel) {
+      score += parseInt(sel.value);
+      answered++;
+    }
+  });
+
+  if (answered < 10) {
+    alert("Ответь хотя бы на 10 вопросов, чтобы результат был корректным.");
+    return;
+  }
+
+  let title = "";
+  let text = "";
+  let tag = "";
+
+  if (score >= 38) {
+    tag = "38–54 балла";
+    title = "Хроническое напряжение и внутренний запрет";
+    text = `
+Ты долго живёшь в режиме напряжения.
+В таком состоянии терпение становится привычкой,
+а выбор себя ощущается как риск.
+
+Это не слабость и не характер —
+это закономерная реакция системы,
+которая долго жила без зоны комфорта.
+`;
+  } else if (score >= 22) {
+    tag = "22–37 баллов";
+    title = "Смешанное состояние";
+    text = `
+В обычной жизни у тебя есть устойчивость,
+но в близости и неопределённости
+она быстро теряется.
+
+Это не откат.
+Это признак того, что право быть
+ещё не удерживается в триггерах.
+`;
+  } else {
+    tag = "0–21 балл";
+    title = "Относительная устойчивость";
+    text = `
+У тебя есть контакт с собой и опора,
+но именно в значимых ситуациях
+может включаться тревога и вина.
+
+Это нормально и не противоречит силе.
+`;
+  }
+
+  document.getElementById("result").innerHTML = `
+    <div class="pill">${tag}</div>
+    <h3>${title}</h3>
+    <p>${text}</p>
+    <p>
+      Этот тест не про исправление себя.
+      Он про понимание состояния,
+      из которого трудно выбирать себя.
+    </p>
+    <div class="links">
+      <a href="https://t.me/marindfulness_bot" target="_blank">
+        <button>Вернуться в бот</button>
+      </a>
+      <a href="https://t.me/marindfulness" target="_blank">
+        <button class="ghost">Практикум 990</button>
+      </a>
+    </div>
+  `;
+  document.getElementById("result").style.display = "block";
+  window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
